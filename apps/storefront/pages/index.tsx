@@ -1,6 +1,17 @@
 import Head from "next/head";
+import type { GetServerSideProps } from "next";
+import type { Product } from "@shop/types";
+import ProductCard from "../components/ProductCard";
 
-export default function Home() {
+type Props = { products: Product[] };
+
+export const getServerSideProps: GetServerSideProps<Props> = async () => {
+  const res = await fetch(`${process.env.API_URL}/products`);
+  const products = await res.json();
+  return { props: { products } };
+};
+
+export default function Home({ products }: Props) {
   return (
     <>
       <Head>
@@ -8,7 +19,11 @@ export default function Home() {
       </Head>
       <main>
         <h1>Tiny Shop</h1>
-        <p>coming soon</p>
+        <div className="grid">
+          {products.map((p) => (
+            <ProductCard key={p.id} product={p} />
+          ))}
+        </div>
       </main>
     </>
   );
