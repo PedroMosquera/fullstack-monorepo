@@ -1,6 +1,6 @@
 # tiny shop monorepo
 
-Pratice monorepo for a fake shop. Trying out pnpm workspaces + turborepo with a couple of
+Practice monorepo for a fake shop. Trying out pnpm workspaces + turborepo with a couple of
 frontends and a couple of backend services.
 
 ## Requirements
