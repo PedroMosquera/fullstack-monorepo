@@ -1,0 +1,4 @@
+{
+  "extends": "@shop/tsconfig/vite.json",
+  "include": ["src"]
+}
