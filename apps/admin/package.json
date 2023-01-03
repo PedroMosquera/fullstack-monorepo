@@ -9,8 +9,12 @@
     "lint": "eslint src --ext ts,tsx"
   },
   "dependencies": {
+    "@shop/types": "workspace:*",
+    "@tanstack/react-query": "^4.20.4",
+    "axios": "^1.2.2",
     "react": "^18.2.0",
-    "react-dom": "^18.2.0"
+    "react-dom": "^18.2.0",
+    "react-router-dom": "^6.6.1"
   },
   "devDependencies": {
     "@shop/eslint-config": "workspace:*",
