@@ -39,4 +39,10 @@ describe("GET /products/:id", () => {
     expect(res.status).toBe(200);
     expect(res.body.name).toBe("Blue mug");
   });
+
+  it("404s when the product does not exist", async () => {
+    db.product.findUnique.mockResolvedValue(null);
+    const res = await request(app).get("/products/999");
+    expect(res.status).toBe(404);
+  });
 });
