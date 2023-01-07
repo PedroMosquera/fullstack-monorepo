@@ -6,7 +6,9 @@
       "outputs": ["dist/**", ".next/**"]
     },
     "lint": {},
-    "test": {},
+    "test": {
+      "outputs": ["coverage/**"]
+    },
     "dev": {
       "cache": false
     }

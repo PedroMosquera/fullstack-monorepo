@@ -1,0 +1,42 @@
+import request from "supertest";
+import { app } from "../src/app";
+import { prisma } from "../src/db";
+
+jest.mock("../src/db", () => ({
+  prisma: {
+    product: {
+      findMany: jest.fn(),
+      findUnique: jest.fn(),
+    },
+  },
+}));
+
+const db = prisma as unknown as { product: Record<string, jest.Mock> };
+
+const mug = {
+  id: 1,
+  name: "Blue mug",
+  slug: "blue-mug",
+  priceCents: 1200,
+  stock: 25,
+  imageUrl: null,
+};
+
+describe("GET /products", () => {
+  it("returns the product list", async () => {
+    db.product.findMany.mockResolvedValue([mug]);
+    const res = await request(app).get("/products");
+    expect(res.status).toBe(200);
+    expect(res.body).toHaveLength(1);
+    expect(res.body[0].slug).toBe("blue-mug");
+  });
+});
+
+describe("GET /products/:id", () => {
+  it("returns one product", async () => {
+    db.product.findUnique.mockResolvedValue(mug);
+    const res = await request(app).get("/products/1");
+    expect(res.status).toBe(200);
+    expect(res.body.name).toBe("Blue mug");
+  });
+});
