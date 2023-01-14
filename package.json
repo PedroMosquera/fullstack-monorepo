@@ -13,7 +13,7 @@
   },
   "packageManager": "pnpm@7.14.2",
   "devDependencies": {
-    "prettier": "^2.7.1",
+    "prettier": "^2.8.2",
     "turbo": "^1.6.3"
   }
 }
