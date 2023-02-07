@@ -8,3 +8,19 @@ export interface Product {
   createdAt: string;
   updatedAt: string;
 }
+
+export interface OrderItem {
+  productId: number;
+  quantity: number;
+  priceCents: number;
+}
+
+export interface Order {
+  id: number;
+  email: string;
+  items: OrderItem[];
+  totalCents: number;
+  createdAt: string;
+}
+
+export type CreateOrderInput = Pick<Order, "email" | "items">;
