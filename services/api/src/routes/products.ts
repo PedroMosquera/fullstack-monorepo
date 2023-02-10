@@ -1,7 +1,17 @@
 import { Router } from "express";
+import { z } from "zod";
 import { prisma } from "../db";
+import { validateBody } from "../validate";
 
 export const productsRouter = Router();
+
+const productInput = z.object({
+  name: z.string().min(1),
+  slug: z.string().regex(/^[a-z0-9-]+$/),
+  priceCents: z.number().int().positive(),
+  stock: z.number().int().min(0).default(0),
+  imageUrl: z.string().url().optional(),
+});
 
 productsRouter.get("/", async (_req, res) => {
   const products = await prisma.product.findMany({ orderBy: { createdAt: "desc" } });
@@ -14,4 +24,9 @@ productsRouter.get("/:id", async (req, res) => {
     return res.status(404).json({ error: "not found" });
   }
   res.json(product);
+});
+
+productsRouter.post("/", validateBody(productInput), async (req, res) => {
+  const product = await prisma.product.create({ data: req.body });
+  res.status(201).json(product);
 });
