@@ -7,6 +7,7 @@ jest.mock("../src/db", () => ({
     product: {
       findMany: jest.fn(),
       findUnique: jest.fn(),
+      create: jest.fn(),
     },
   },
 }));
@@ -44,5 +45,28 @@ describe("GET /products/:id", () => {
     db.product.findUnique.mockResolvedValue(null);
     const res = await request(app).get("/products/999");
     expect(res.status).toBe(404);
+  });
+});
+
+describe("POST /products", () => {
+  it("creates a product", async () => {
+    db.product.create.mockResolvedValue(mug);
+    const res = await request(app)
+      .post("/products")
+      .send({ name: "Blue mug", slug: "blue-mug", priceCents: 1200, stock: 25 });
+    expect(res.status).toBe(201);
+  });
+
+  it("rejects a bad slug", async () => {
+    const res = await request(app)
+      .post("/products")
+      .send({ name: "Blue mug", slug: "Blue Mug", priceCents: 1200 });
+    expect(res.status).toBe(400);
+    expect(db.product.create).not.toHaveBeenCalled();
+  });
+
+  it("rejects negative price", async () => {
+    const res = await request(app).post("/products").send({ name: "x", slug: "x", priceCents: -5 });
+    expect(res.status).toBe(400);
   });
 });
