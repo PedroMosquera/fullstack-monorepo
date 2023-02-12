@@ -1,13 +1,35 @@
 import { useState } from "react";
+import { useMutation } from "@tanstack/react-query";
+import { useNavigate } from "react-router-dom";
+import { createProduct } from "../api";
+
+function slugify(s: string) {
+  return s.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
 
 export default function ProductForm() {
+  const navigate = useNavigate();
   const [name, setName] = useState("");
   const [price, setPrice] = useState("");
   const [stock, setStock] = useState("0");
 
-  // TODO: actually submit
+  const mutation = useMutation({
+    mutationFn: createProduct,
+    onSuccess: () => navigate("/"),
+  });
+
   return (
-    <form onSubmit={(e) => e.preventDefault()}>
+    <form
+      onSubmit={(e) => {
+        e.preventDefault();
+        mutation.mutate({
+          name,
+          slug: slugify(name),
+          priceCents: Number(price),
+          stock: Number(stock),
+        });
+      }}
+    >
       <label>
         Name
         <input value={name} onChange={(e) => setName(e.target.value)} />
@@ -20,7 +42,10 @@ export default function ProductForm() {
         Stock
         <input value={stock} onChange={(e) => setStock(e.target.value)} />
       </label>
-      <button type="submit">Save</button>
+      {mutation.isError && <p className="error">could not save</p>}
+      <button type="submit" disabled={mutation.isLoading}>
+        Save
+      </button>
     </form>
   );
 }
