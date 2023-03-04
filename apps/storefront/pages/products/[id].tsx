@@ -2,6 +2,7 @@ import Head from "next/head";
 import type { GetServerSideProps } from "next";
 import type { Product } from "@shop/types";
 import { formatPrice } from "../../components/ProductCard";
+import AddToCartButton from "../../components/AddToCartButton";
 
 type Props = { product: Product };
 
@@ -23,6 +24,7 @@ export default function ProductPage({ product }: Props) {
       <h1>{product.name}</h1>
       <p className="price">{formatPrice(product.priceCents)}</p>
       <p>{product.stock > 0 ? `${product.stock} in stock` : "out of stock"}</p>
+      <AddToCartButton product={product} />
     </main>
   );
 }
