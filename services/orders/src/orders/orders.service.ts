@@ -1,4 +1,7 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
+import type { CreateOrderInput, Product } from '@shop/types';
+
+const API_URL = process.env.API_URL || 'http://localhost:4000';
 
 @Injectable()
 export class OrdersService {
@@ -15,8 +18,17 @@ export class OrdersService {
     return order;
   }
 
-  create(body: any) {
-    const order = { id: this.orders.length + 1, ...body, createdAt: new Date() };
+  async create(input: CreateOrderInput) {
+    for (const item of input.items) {
+      const res = await fetch(`${API_URL}/products/${item.productId}`);
+      if (!res.ok) throw new BadRequestException(`unknown product ${item.productId}`);
+      const product = (await res.json()) as Product;
+      if (product.stock < item.quantity) {
+        throw new BadRequestException(`not enough stock for ${product.name}`);
+      }
+    }
+    const totalCents = input.items.reduce((sum, i) => sum + i.priceCents * i.quantity, 0);
+    const order = { id: this.orders.length + 1, ...input, totalCents, createdAt: new Date() };
     this.orders.push(order);
     return order;
   }
