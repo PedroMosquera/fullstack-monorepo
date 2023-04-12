@@ -6,7 +6,7 @@ frontends and a couple of backend services.
 ## Requirements
 
 - node 18 (see .nvmrc)
-- pnpm 7
+- pnpm 8
 - docker for postgres
 
 ## Scripts
