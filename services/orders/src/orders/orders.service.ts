@@ -1,19 +1,19 @@
 import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
 import type { CreateOrderInput, Product } from '@shop/types';
+import { PrismaService } from '../prisma.service';
 
 const API_URL = process.env.API_URL || 'http://localhost:4000';
 
 @Injectable()
 export class OrdersService {
-  // in memory until there's a db
-  private orders: any[] = [];
+  constructor(private readonly prisma: PrismaService) {}
 
   findAll() {
-    return this.orders;
+    return this.prisma.order.findMany({ include: { items: true }, orderBy: { createdAt: 'desc' } });
   }
 
-  findOne(id: number) {
-    const order = this.orders.find((o) => o.id === id);
+  async findOne(id: number) {
+    const order = await this.prisma.order.findUnique({ where: { id }, include: { items: true } });
     if (!order) throw new NotFoundException();
     return order;
   }
@@ -28,8 +28,9 @@ export class OrdersService {
       }
     }
     const totalCents = input.items.reduce((sum, i) => sum + i.priceCents * i.quantity, 0);
-    const order = { id: this.orders.length + 1, ...input, totalCents, createdAt: new Date() };
-    this.orders.push(order);
-    return order;
+    return this.prisma.order.create({
+      data: { email: input.email, totalCents, items: { create: input.items } },
+      include: { items: true },
+    });
   }
 }
