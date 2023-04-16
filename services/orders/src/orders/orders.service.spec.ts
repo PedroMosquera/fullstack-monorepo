@@ -13,6 +13,7 @@ describe('OrdersService', () => {
     }).compile();
     service = moduleRef.get(OrdersService);
     global.fetch = jest.fn();
+    jest.clearAllMocks();
   });
 
   it('computes the total from the items', async () => {
