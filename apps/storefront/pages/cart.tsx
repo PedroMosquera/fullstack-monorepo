@@ -29,6 +29,7 @@ export default function CartPage() {
         ))}
       </ul>
       <p>Total: {formatPrice(total)}</p>
+      <Link href="/checkout">Checkout</Link>
     </main>
   );
 }
