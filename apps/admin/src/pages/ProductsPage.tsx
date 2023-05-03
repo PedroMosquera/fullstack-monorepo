@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { getProducts } from "../api";
+import { money } from "../format";
 
 export default function ProductsPage() {
   const { data, isLoading, error } = useQuery({ queryKey: ["products"], queryFn: getProducts });
@@ -22,7 +23,7 @@ export default function ProductsPage() {
           <tr key={p.id}>
             <td>{p.id}</td>
             <td>{p.name}</td>
-            <td>{p.priceCents}</td>
+            <td>{money(p.priceCents)}</td>
             <td>{p.stock}</td>
           </tr>
         ))}
