@@ -26,7 +26,6 @@ export default function Checkout() {
       return;
     }
     const order = await res.json();
-    console.log("order", order);
     clear();
     router.push(`/thanks?order=${order.id}`);
   }
