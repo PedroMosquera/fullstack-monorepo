@@ -24,3 +24,10 @@ export interface Order {
 }
 
 export type CreateOrderInput = Pick<Order, "email" | "items">;
+
+export interface Paginated<T> {
+  items: T[];
+  total: number;
+  page: number;
+  pageSize: number;
+}

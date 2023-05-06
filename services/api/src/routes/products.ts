@@ -13,9 +13,18 @@ const productInput = z.object({
   imageUrl: z.string().url().optional(),
 });
 
-productsRouter.get("/", async (_req, res) => {
-  const products = await prisma.product.findMany({ orderBy: { createdAt: "desc" } });
-  res.json(products);
+productsRouter.get("/", async (req, res) => {
+  const page = Math.max(1, Number(req.query.page) || 1);
+  const pageSize = Math.min(100, Number(req.query.pageSize) || 20);
+  const [items, total] = await Promise.all([
+    prisma.product.findMany({
+      orderBy: { createdAt: "desc" },
+      skip: (page - 1) * pageSize,
+      take: pageSize,
+    }),
+    prisma.product.count(),
+  ]);
+  res.json({ items, total, page, pageSize });
 });
 
 productsRouter.get("/:id", async (req, res) => {

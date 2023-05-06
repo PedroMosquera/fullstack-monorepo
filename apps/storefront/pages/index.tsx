@@ -7,7 +7,7 @@ type Props = { products: Product[] };
 
 export const getServerSideProps: GetServerSideProps<Props> = async () => {
   const res = await fetch(`${process.env.API_URL}/products`);
-  const products = await res.json();
+  const { items: products } = await res.json();
   return { props: { products } };
 };
 
