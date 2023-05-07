@@ -6,6 +6,7 @@ jest.mock("../src/db", () => ({
   prisma: {
     product: {
       findMany: jest.fn(),
+      count: jest.fn(),
       findUnique: jest.fn(),
       create: jest.fn(),
     },
@@ -26,10 +27,20 @@ const mug = {
 describe("GET /products", () => {
   it("returns the product list", async () => {
     db.product.findMany.mockResolvedValue([mug]);
+    db.product.count.mockResolvedValue(1);
     const res = await request(app).get("/products");
     expect(res.status).toBe(200);
-    expect(res.body).toHaveLength(1);
-    expect(res.body[0].slug).toBe("blue-mug");
+    expect(res.body.items).toHaveLength(1);
+    expect(res.body.items[0].slug).toBe("blue-mug");
+    expect(res.body.total).toBe(1);
+  });
+
+  it("caps pageSize at 100", async () => {
+    db.product.findMany.mockResolvedValue([]);
+    db.product.count.mockResolvedValue(0);
+    const res = await request(app).get("/products?pageSize=500&page=2");
+    expect(res.body.pageSize).toBe(100);
+    expect(db.product.findMany).toHaveBeenCalledWith(expect.objectContaining({ skip: 100, take: 100 }));
   });
 });
 
