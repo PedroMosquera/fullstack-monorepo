@@ -1,0 +1,4 @@
+export type { Order, Paginated, Product } from "@shop/types";
+import type { Product } from "@shop/types";
+
+export type NewProductInput = Pick<Product, "name" | "slug" | "priceCents" | "stock">;

@@ -1,9 +1,15 @@
+import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { getProducts } from "../api";
 import { money } from "../format";
 
 export default function ProductsPage() {
-  const { data, isLoading, error } = useQuery({ queryKey: ["products"], queryFn: getProducts });
+  const [page, setPage] = useState(1);
+  const { data, isLoading, error } = useQuery({
+    queryKey: ["products", page],
+    queryFn: () => getProducts(page),
+    keepPreviousData: true,
+  });
 
   if (isLoading) return <p>loading...</p>;
   if (error) return <p>failed to load products</p>;
@@ -19,7 +25,7 @@ export default function ProductsPage() {
         </tr>
       </thead>
       <tbody>
-        {data?.map((p) => (
+        {data?.items.map((p) => (
           <tr key={p.id}>
             <td>{p.id}</td>
             <td>{p.name}</td>
@@ -28,6 +34,19 @@ export default function ProductsPage() {
           </tr>
         ))}
       </tbody>
+      <tfoot>
+        <tr>
+          <td colSpan={4}>
+            <button disabled={page === 1} onClick={() => setPage((p) => p - 1)}>
+              prev
+            </button>{" "}
+            page {page}{" "}
+            <button disabled={!data || page * data.pageSize > data.total} onClick={() => setPage((p) => p + 1)}>
+              next
+            </button>
+          </td>
+        </tr>
+      </tfoot>
     </table>
   );
 }

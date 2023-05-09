@@ -1,21 +1,27 @@
-import axios from "axios";
-import type { Order, Product } from "@shop/types";
+import type { NewProductInput, Order, Paginated, Product } from "./types";
 
-const client = axios.create({ baseURL: import.meta.env.VITE_API_URL });
+const API_URL = import.meta.env.VITE_API_URL;
+const ORDERS_URL = import.meta.env.VITE_ORDERS_URL;
 
-export async function getProducts() {
-  const res = await client.get<Product[]>("/products");
-  return res.data;
+async function json<T>(res: Response): Promise<T> {
+  if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
+  return res.json();
 }
 
-export type NewProduct = Pick<Product, "name" | "slug" | "priceCents" | "stock">;
+export async function getProducts(page = 1) {
+  return json<Paginated<Product>>(await fetch(`${API_URL}/products?page=${page}`));
+}
 
-export async function createProduct(input: NewProduct) {
-  const res = await client.post<Product>("/products", input);
-  return res.data;
+export async function createProduct(input: NewProductInput) {
+  return json<Product>(
+    await fetch(`${API_URL}/products`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(input),
+    }),
+  );
 }
 
 export async function getOrders() {
-  const res = await axios.get<Order[]>(`${import.meta.env.VITE_ORDERS_URL}/orders`);
-  return res.data;
+  return json<Order[]>(await fetch(`${ORDERS_URL}/orders`));
 }
