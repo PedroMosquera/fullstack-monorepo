@@ -36,7 +36,13 @@ export default function Checkout() {
       <p>Total: {formatPrice(total)}</p>
       {error && <p className="error">{error}</p>}
       <form onSubmit={submit}>
-        <input type="email" required placeholder="email" value={email} onChange={(e) => setEmail(e.target.value)} />
+        <input
+          type="email"
+          required
+          placeholder="email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+        />
         <button type="submit">Place order</button>
       </form>
     </main>
