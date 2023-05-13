@@ -15,15 +15,18 @@ const KEY = "tinyshop.cart";
 
 export function CartProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<CartItem[]>([]);
+  const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
     const saved = window.localStorage.getItem(KEY);
     if (saved) setItems(JSON.parse(saved));
+    setLoaded(true);
   }, []);
 
   useEffect(() => {
-    window.localStorage.setItem(KEY, JSON.stringify(items));
-  }, [items]);
+    // otherwise the first render wipes the saved cart
+    if (loaded) window.localStorage.setItem(KEY, JSON.stringify(items));
+  }, [items, loaded]);
 
   function add(item: Omit<CartItem, "quantity">) {
     setItems((prev) => {
