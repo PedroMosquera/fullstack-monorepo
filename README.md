@@ -23,6 +23,7 @@ frontends and a couple of backend services.
 docker compose up -d
 pnpm install
 cp services/api/.env.example services/api/.env   # same for the others
+pnpm --filter orders exec prisma migrate dev
 pnpm --filter api db:migrate
 pnpm --filter api exec prisma db seed
 pnpm dev
