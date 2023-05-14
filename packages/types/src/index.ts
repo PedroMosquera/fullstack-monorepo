@@ -15,8 +15,11 @@ export interface OrderItem {
   priceCents: number;
 }
 
+export type OrderStatus = "PENDING" | "PAID" | "SHIPPED" | "CANCELLED";
+
 export interface Order {
   id: number;
+  status: OrderStatus;
   email: string;
   items: OrderItem[];
   totalCents: number;

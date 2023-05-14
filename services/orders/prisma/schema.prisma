@@ -7,8 +7,16 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+enum OrderStatus {
+  PENDING
+  PAID
+  SHIPPED
+  CANCELLED
+}
+
 model Order {
   id         Int         @id @default(autoincrement())
+  status     OrderStatus @default(PENDING)
   email      String
   totalCents Int
   items      OrderItem[]
