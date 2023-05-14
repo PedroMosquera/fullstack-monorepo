@@ -1,3 +1,5 @@
+"use client";
+
 import type { Product } from "@shop/types";
 import { useCart } from "./CartContext";
 
