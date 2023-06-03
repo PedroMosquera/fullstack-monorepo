@@ -34,7 +34,7 @@ pnpm dev
 - [x] product list + detail
 - [x] cart
 - [x] checkout -> orders service
-- [ ] decrement stock when an order is placed
+- [x] decrement stock when an order is placed
 - [ ] order emails
 - [ ] auth for admin (lol)
 

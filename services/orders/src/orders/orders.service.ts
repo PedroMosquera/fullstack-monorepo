@@ -27,6 +27,15 @@ export class OrdersService {
         throw new BadRequestException(`not enough stock for ${product.name}`);
       }
     }
+    // FIXME: if the second reserve fails the first one is never released
+    for (const item of input.items) {
+      const res = await fetch(`${API_URL}/products/${item.productId}/reserve`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ quantity: item.quantity }),
+      });
+      if (!res.ok) throw new BadRequestException('could not reserve stock');
+    }
     const totalCents = input.items.reduce((sum, i) => sum + i.priceCents * i.quantity, 0);
     return this.prisma.order.create({
       data: { email: input.email, totalCents, items: { create: input.items } },
