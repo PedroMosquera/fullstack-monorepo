@@ -39,3 +39,18 @@ productsRouter.post("/", validateBody(productInput), async (req, res) => {
   const product = await prisma.product.create({ data: req.body });
   res.status(201).json(product);
 });
+
+const reserveInput = z.object({ quantity: z.number().int().positive() });
+
+// called by the orders service. no auth, it's all localhost anyway
+productsRouter.post("/:id/reserve", validateBody(reserveInput), async (req, res) => {
+  const id = Number(req.params.id);
+  const result = await prisma.product.updateMany({
+    where: { id, stock: { gte: req.body.quantity } },
+    data: { stock: { decrement: req.body.quantity } },
+  });
+  if (result.count === 0) {
+    return res.status(409).json({ error: "not enough stock" });
+  }
+  res.status(204).end();
+});
