@@ -5,7 +5,9 @@ import { OrdersService } from './orders.service';
 
 describe('OrdersService', () => {
   let service: OrdersService;
-  const prisma = { order: { create: jest.fn(), findMany: jest.fn(), findUnique: jest.fn() } };
+  const prisma = {
+    order: { create: jest.fn(), findMany: jest.fn(), findUnique: jest.fn(), update: jest.fn() },
+  };
 
   beforeEach(async () => {
     const moduleRef = await Test.createTestingModule({
@@ -40,5 +42,11 @@ describe('OrdersService', () => {
     await expect(
       service.create({ email: 'a@example.com', items: [{ productId: 1, quantity: 2, priceCents: 1200 }] }),
     ).rejects.toThrow(BadRequestException);
+  });
+
+  it('does not allow shipping a cancelled order', async () => {
+    prisma.order.findUnique.mockResolvedValue({ id: 1, status: 'CANCELLED' });
+    await expect(service.setStatus(1, 'SHIPPED')).rejects.toThrow(BadRequestException);
+    expect(prisma.order.update).not.toHaveBeenCalled();
   });
 });

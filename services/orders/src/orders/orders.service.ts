@@ -1,5 +1,5 @@
 import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
-import type { CreateOrderInput, Product } from '@shop/types';
+import type { CreateOrderInput, OrderStatus, Product } from '@shop/types';
 import { PrismaService } from '../prisma.service';
 
 const API_URL = process.env.API_URL || 'http://localhost:4000';
@@ -16,6 +16,21 @@ export class OrdersService {
     const order = await this.prisma.order.findUnique({ where: { id }, include: { items: true } });
     if (!order) throw new NotFoundException();
     return order;
+  }
+
+  static readonly transitions: Record<OrderStatus, OrderStatus[]> = {
+    PENDING: ['PAID', 'CANCELLED'],
+    PAID: ['SHIPPED', 'CANCELLED'],
+    SHIPPED: [],
+    CANCELLED: [],
+  };
+
+  async setStatus(id: number, status: OrderStatus) {
+    const order = await this.findOne(id);
+    if (!OrdersService.transitions[order.status].includes(status)) {
+      throw new BadRequestException(`cannot go from ${order.status} to ${status}`);
+    }
+    return this.prisma.order.update({ where: { id }, data: { status } });
   }
 
   async create(input: CreateOrderInput) {
