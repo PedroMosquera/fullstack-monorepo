@@ -1,4 +1,4 @@
-import type { NewProductInput, Order, Paginated, Product } from "./types";
+import type { NewProductInput, Order, OrderStatus, Paginated, Product } from "./types";
 
 const API_URL = import.meta.env.VITE_API_URL;
 const ORDERS_URL = import.meta.env.VITE_ORDERS_URL;
@@ -24,4 +24,14 @@ export async function createProduct(input: NewProductInput) {
 
 export async function getOrders() {
   return json<Order[]>(await fetch(`${ORDERS_URL}/orders`));
+}
+
+export async function setOrderStatus(id: number, status: OrderStatus) {
+  return json<Order>(
+    await fetch(`${ORDERS_URL}/orders/${id}/status`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ status }),
+    }),
+  );
 }
