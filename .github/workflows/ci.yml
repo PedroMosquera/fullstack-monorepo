@@ -20,3 +20,4 @@ jobs:
       - run: pnpm install
       - run: pnpm --filter api exec prisma generate
       - run: pnpm turbo run lint test build
+      - run: pnpm --filter orders test:e2e
