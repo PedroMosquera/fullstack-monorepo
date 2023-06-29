@@ -19,6 +19,7 @@ export default function ProductsPage() {
       <thead>
         <tr>
           <th>id</th>
+          <th></th>
           <th>name</th>
           <th>price</th>
           <th>stock</th>
@@ -28,6 +29,7 @@ export default function ProductsPage() {
         {data?.items.map((p) => (
           <tr key={p.id}>
             <td>{p.id}</td>
+            <td>{p.imageUrl && <img src={p.imageUrl} alt="" width={32} height={32} />}</td>
             <td>{p.name}</td>
             <td>{money(p.priceCents)}</td>
             <td>{p.stock}</td>
@@ -36,7 +38,7 @@ export default function ProductsPage() {
       </tbody>
       <tfoot>
         <tr>
-          <td colSpan={4}>
+          <td colSpan={5}>
             <button disabled={page === 1} onClick={() => setPage((p) => p - 1)}>
               prev
             </button>{" "}
