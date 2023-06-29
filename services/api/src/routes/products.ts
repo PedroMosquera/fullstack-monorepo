@@ -1,4 +1,5 @@
 import { Router } from "express";
+import { Prisma } from "@prisma/client";
 import { z } from "zod";
 import { prisma } from "../db";
 import { validateBody } from "../validate";
@@ -10,6 +11,7 @@ const productInput = z.object({
   slug: z.string().regex(/^[a-z0-9-]+$/),
   priceCents: z.number().int().positive(),
   stock: z.number().int().min(0).default(0),
+  sku: z.string().optional(),
   imageUrl: z.string().url().optional(),
 });
 
@@ -36,8 +38,15 @@ productsRouter.get("/:id", async (req, res) => {
 });
 
 productsRouter.post("/", validateBody(productInput), async (req, res) => {
-  const product = await prisma.product.create({ data: req.body });
-  res.status(201).json(product);
+  try {
+    const product = await prisma.product.create({ data: req.body });
+    res.status(201).json(product);
+  } catch (e) {
+    if (e instanceof Prisma.PrismaClientKnownRequestError && e.code === "P2002") {
+      return res.status(409).json({ error: "slug or sku already exists" });
+    }
+    throw e;
+  }
 });
 
 const reserveInput = z.object({ quantity: z.number().int().positive() });
