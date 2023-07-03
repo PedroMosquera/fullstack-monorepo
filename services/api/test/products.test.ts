@@ -42,6 +42,15 @@ describe("GET /products", () => {
     expect(res.body.pageSize).toBe(100);
     expect(db.product.findMany).toHaveBeenCalledWith(expect.objectContaining({ skip: 100, take: 100 }));
   });
+
+  it("passes the search term through", async () => {
+    db.product.findMany.mockResolvedValue([]);
+    db.product.count.mockResolvedValue(0);
+    await request(app).get("/products?q=mug");
+    expect(db.product.findMany).toHaveBeenCalledWith(
+      expect.objectContaining({ where: { name: { contains: "mug", mode: "insensitive" } } }),
+    );
+  });
 });
 
 describe("GET /products/:id", () => {
