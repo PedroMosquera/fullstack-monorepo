@@ -18,13 +18,16 @@ const productInput = z.object({
 productsRouter.get("/", async (req, res) => {
   const page = Math.max(1, Number(req.query.page) || 1);
   const pageSize = Math.min(100, Number(req.query.pageSize) || 20);
+  const q = typeof req.query.q === "string" ? req.query.q : undefined;
+  const where = q ? { name: { contains: q, mode: "insensitive" as const } } : {};
   const [items, total] = await Promise.all([
     prisma.product.findMany({
+      where,
       orderBy: { createdAt: "desc" },
       skip: (page - 1) * pageSize,
       take: pageSize,
     }),
-    prisma.product.count(),
+    prisma.product.count({ where }),
   ]);
   res.json({ items, total, page, pageSize });
 });
