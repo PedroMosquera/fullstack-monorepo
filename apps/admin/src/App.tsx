@@ -1,7 +1,7 @@
 import { Link, Route, Routes } from "react-router-dom";
-import ProductsPage from "./pages/ProductsPage";
-import ProductForm from "./pages/ProductForm";
-import OrdersPage from "./pages/OrdersPage";
+import ProductsPage from "./routes/ProductsPage";
+import ProductForm from "./routes/ProductForm";
+import OrdersPage from "./routes/OrdersPage";
 
 export default function App() {
   return (
