@@ -13,6 +13,7 @@ export default function ProductForm() {
   const [name, setName] = useState("");
   const [price, setPrice] = useState("");
   const [stock, setStock] = useState("0");
+  const [sku, setSku] = useState("");
 
   const mutation = useMutation({
     mutationFn: createProduct,
@@ -31,6 +32,7 @@ export default function ProductForm() {
           slug: slugify(name),
           priceCents: Number(price),
           stock: Number(stock),
+          sku: sku || undefined,
         });
       }}
     >
@@ -41,6 +43,10 @@ export default function ProductForm() {
       <label>
         Price (cents)
         <input value={price} onChange={(e) => setPrice(e.target.value)} />
+      </label>
+      <label>
+        SKU
+        <input value={sku} onChange={(e) => setSku(e.target.value)} />
       </label>
       <label>
         Stock
