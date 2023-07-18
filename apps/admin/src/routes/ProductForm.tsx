@@ -52,7 +52,7 @@ export default function ProductForm() {
         Stock
         <input value={stock} onChange={(e) => setStock(e.target.value)} />
       </label>
-      {mutation.isError && <p className="error">could not save</p>}
+      {mutation.isError && <p className="error">could not save: {(mutation.error as Error).message}</p>}
       <button type="submit" disabled={mutation.isLoading}>
         Save
       </button>
