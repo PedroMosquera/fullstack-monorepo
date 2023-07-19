@@ -1,5 +1,6 @@
 import { Body, Controller, Get, Param, Patch, Post } from '@nestjs/common';
-import type { CreateOrderInput, OrderStatus } from '@shop/types';
+import type { OrderStatus } from '@shop/types';
+import { CreateOrderDto } from './dto/create-order.dto';
 import { OrdersService } from './orders.service';
 
 @Controller('orders')
@@ -17,7 +18,7 @@ export class OrdersController {
   }
 
   @Post()
-  create(@Body() body: CreateOrderInput) {
+  create(@Body() body: CreateOrderDto) {
     return this.ordersService.create(body);
   }
 
