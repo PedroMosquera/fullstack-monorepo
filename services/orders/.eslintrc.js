@@ -9,5 +9,5 @@ module.exports = {
   env: {
     jest: true,
   },
-  ignorePatterns: ['.eslintrc.js'],
+  ignorePatterns: ['.eslintrc.js', 'dist'],
 };
