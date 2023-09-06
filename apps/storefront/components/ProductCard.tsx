@@ -1,7 +1,8 @@
 import Link from "next/link";
 import type { Product } from "@shop/types";
 
-export function formatPrice(cents: number) {
+export function formatPrice(cents: number | null | undefined) {
+  if (cents == null) return "-";
   return `$${(cents / 100).toFixed(2)}`;
 }
 
