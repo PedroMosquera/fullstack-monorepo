@@ -22,8 +22,8 @@ export async function createProduct(input: NewProductInput) {
   );
 }
 
-export async function getOrders() {
-  return json<Order[]>(await fetch(`${ORDERS_URL}/orders`));
+export async function getOrders(status = "") {
+  return json<Order[]>(await fetch(`${ORDERS_URL}/orders${status ? `?status=${status}` : ""}`));
 }
 
 export async function setOrderStatus(id: number, status: OrderStatus) {

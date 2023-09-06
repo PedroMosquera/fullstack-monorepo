@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { getOrders, setOrderStatus } from "../api";
 import type { OrderStatus } from "../types";
@@ -5,7 +6,8 @@ import { money } from "../format";
 
 export default function OrdersPage() {
   const queryClient = useQueryClient();
-  const { data, isLoading } = useQuery({ queryKey: ["orders"], queryFn: getOrders });
+  const [filter, setFilter] = useState("");
+  const { data, isLoading } = useQuery({ queryKey: ["orders", filter], queryFn: () => getOrders(filter) });
   const status = useMutation({
     mutationFn: ({ id, value }: { id: number; value: OrderStatus }) => setOrderStatus(id, value),
     onSettled: () => queryClient.invalidateQueries({ queryKey: ["orders"] }),
@@ -14,6 +16,13 @@ export default function OrdersPage() {
   if (isLoading) return <p>loading...</p>;
 
   return (
+    <>
+    <select value={filter} onChange={(e) => setFilter(e.target.value)}>
+      <option value="">all</option>
+      <option>PENDING</option>
+      <option>PAID</option>
+      <option>SHIPPED</option>
+    </select>
     <table>
       <thead>
         <tr>
@@ -47,5 +56,6 @@ export default function OrdersPage() {
         ))}
       </tbody>
     </table>
+    </>
   );
 }
