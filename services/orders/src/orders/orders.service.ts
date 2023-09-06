@@ -8,8 +8,12 @@ const API_URL = process.env.API_URL || 'http://localhost:4000';
 export class OrdersService {
   constructor(private readonly prisma: PrismaService) {}
 
-  findAll() {
-    return this.prisma.order.findMany({ include: { items: true }, orderBy: { createdAt: 'desc' } });
+  findAll(status?: OrderStatus) {
+    return this.prisma.order.findMany({
+      where: status ? { status } : undefined,
+      include: { items: true },
+      orderBy: { createdAt: 'desc' },
+    });
   }
 
   async findOne(id: number) {
