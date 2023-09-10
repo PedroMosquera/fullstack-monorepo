@@ -1,4 +1,5 @@
 import { Body, Controller, Get, Param, Patch, Post, Query } from '@nestjs/common';
+import { BadRequestException } from '@nestjs/common';
 import type { OrderStatus } from '@shop/types';
 import { CreateOrderDto } from './dto/create-order.dto';
 import { OrdersService } from './orders.service';
@@ -9,6 +10,9 @@ export class OrdersController {
 
   @Get()
   findAll(@Query('status') status?: OrderStatus) {
+    if (status && !['PENDING', 'PAID', 'SHIPPED', 'CANCELLED'].includes(status)) {
+      throw new BadRequestException(`unknown status ${status}`);
+    }
     return this.ordersService.findAll(status);
   }
 
