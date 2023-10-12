@@ -1,12 +1,16 @@
 import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
 import type { CreateOrderInput, OrderStatus, Product } from '@shop/types';
 import { PrismaService } from '../prisma.service';
+import { QueueService } from '../queue/queue.service';
 
 const API_URL = process.env.API_URL || 'http://localhost:4000';
 
 @Injectable()
 export class OrdersService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly queue: QueueService,
+  ) {}
 
   findAll(status?: OrderStatus) {
     return this.prisma.order.findMany({
@@ -56,9 +60,11 @@ export class OrdersService {
       if (!res.ok) throw new BadRequestException('could not reserve stock');
     }
     const totalCents = input.items.reduce((sum, i) => sum + i.priceCents * i.quantity, 0);
-    return this.prisma.order.create({
+    const order = await this.prisma.order.create({
       data: { email: input.email, totalCents, items: { create: input.items } },
       include: { items: true },
     });
+    await this.queue.orderPlaced(order.id, order.email);
+    return order;
   }
 }
