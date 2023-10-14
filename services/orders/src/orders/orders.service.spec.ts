@@ -2,6 +2,7 @@ import { BadRequestException } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
 import { PrismaService } from '../prisma.service';
 import { OrdersService } from './orders.service';
+import { QueueService } from '../queue/queue.service';
 
 describe('OrdersService', () => {
   let service: OrdersService;
@@ -11,7 +12,11 @@ describe('OrdersService', () => {
 
   beforeEach(async () => {
     const moduleRef = await Test.createTestingModule({
-      providers: [OrdersService, { provide: PrismaService, useValue: prisma }],
+      providers: [
+          OrdersService,
+          { provide: PrismaService, useValue: prisma },
+          { provide: QueueService, useValue: { orderPlaced: jest.fn() } },
+        ],
     }).compile();
     service = moduleRef.get(OrdersService);
     global.fetch = jest.fn();
@@ -23,7 +28,7 @@ describe('OrdersService', () => {
       ok: true,
       json: async () => ({ id: 1, name: 'Blue mug', stock: 10 }),
     });
-    prisma.order.create.mockImplementation(({ data }) => data);
+    prisma.order.create.mockImplementation(({ data }) => ({ id: 1, ...data }));
 
     const order = await service.create({
       email: 'a@example.com',
