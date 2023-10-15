@@ -13,7 +13,7 @@ export class QueueService implements OnModuleDestroy {
   private queue = new Queue(EMAIL_QUEUE, { connection: redisConnection() });
 
   async orderPlaced(orderId: number, email: string) {
-    await this.queue.add('confirmation', { orderId, email }, { attempts: 3, backoff: 5000 });
+    await this.queue.add('confirmation', { orderId, email }, { attempts: 5, backoff: { type: 'exponential', delay: 2000 }, removeOnComplete: 100 });
   }
 
   async onModuleDestroy() {
