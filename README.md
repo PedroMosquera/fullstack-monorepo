@@ -15,7 +15,7 @@ frontends and a couple of backend services.
 
 - node 18 (see .nvmrc)
 - pnpm 8
-- docker for postgres
+- docker for postgres (and redis for the orders queue)
 
 ## Setup
 
