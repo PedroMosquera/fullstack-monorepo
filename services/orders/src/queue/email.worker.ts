@@ -8,6 +8,10 @@ export class EmailWorker implements OnModuleInit, OnModuleDestroy {
   private worker?: Worker;
 
   onModuleInit() {
+    if (process.env.QUEUE_ENABLED !== 'true') {
+      this.logger.warn('queue disabled, set QUEUE_ENABLED=true');
+      return;
+    }
     this.worker = new Worker(
       EMAIL_QUEUE,
       async (job) => {
