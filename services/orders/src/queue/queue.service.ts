@@ -10,13 +10,17 @@ export function redisConnection() {
 
 @Injectable()
 export class QueueService implements OnModuleDestroy {
-  private queue = new Queue(EMAIL_QUEUE, { connection: redisConnection() });
+  private queue?: Queue =
+    process.env.QUEUE_ENABLED === 'true'
+      ? new Queue(EMAIL_QUEUE, { connection: redisConnection() })
+      : undefined;
 
   async orderPlaced(orderId: number, email: string) {
-    await this.queue.add('confirmation', { orderId, email }, { attempts: 5, backoff: { type: 'exponential', delay: 2000 }, removeOnComplete: 100 });
+    // not sure this is the right place to swallow it
+    await this.queue?.add('confirmation', { orderId, email }, { attempts: 5, backoff: { type: 'exponential', delay: 2000 }, removeOnComplete: 100 });
   }
 
   async onModuleDestroy() {
-    await this.queue.close();
+    await this.queue?.close();
   }
 }
