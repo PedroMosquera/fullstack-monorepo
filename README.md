@@ -38,3 +38,8 @@ pnpm dev
 - [ ] order emails
 - [ ] auth for admin (lol)
 
+## Orders queue
+
+Experimental, off by default (`QUEUE_ENABLED=false`). The worker gets into a reconnect loop when redis
+restarts and I haven't figured out why yet.
+
