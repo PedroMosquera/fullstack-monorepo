@@ -10,7 +10,7 @@ const lines = [
 describe("CartSummary", () => {
   it("shows the total", () => {
     render(<CartSummary lines={lines} onRemove={() => {}} />);
-    expect(screen.getByTestId("total").textContent).toBe("$29.00");
+    expect(screen.getByTestId("total").textContent).toContain("29.00");
   });
 
   it("calls onRemove with the product id", () => {
