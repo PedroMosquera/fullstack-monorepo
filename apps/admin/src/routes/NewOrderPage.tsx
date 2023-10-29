@@ -1,12 +1,15 @@
 import { useState } from "react";
-import { useQuery } from "@tanstack/react-query";
-import { getProducts } from "../api";
+import { useMutation, useQuery } from "@tanstack/react-query";
+import { useNavigate } from "react-router-dom";
+import { createOrder, getProducts } from "../api";
 import CartSummary, { type Line } from "../components/CartSummary";
 
 export default function NewOrderPage() {
   const { data } = useQuery({ queryKey: ["products", 1], queryFn: () => getProducts(1) });
   const [lines, setLines] = useState<Line[]>([]);
   const [email, setEmail] = useState("");
+  const navigate = useNavigate();
+  const mutation = useMutation({ mutationFn: createOrder, onSuccess: () => navigate("/orders") });
 
   function add(id: number) {
     const p = data?.items.find((x) => x.id === id);
@@ -31,8 +34,18 @@ export default function NewOrderPage() {
         ))}
       </select>
       <CartSummary lines={lines} onRemove={(id) => setLines((prev) => prev.filter((l) => l.productId !== id))} />
-      {/* TODO: submit to orders service */}
-      <button disabled>Create order</button>
+      <button
+        disabled={lines.length === 0 || !email || mutation.isLoading}
+        onClick={() =>
+          mutation.mutate({
+            email,
+            items: lines.map(({ productId, quantity, priceCents }) => ({ productId, quantity, priceCents })),
+          })
+        }
+      >
+        Create order
+      </button>
+      {mutation.isError && <p className="error">{(mutation.error as Error).message}</p>}
     </div>
   );
 }

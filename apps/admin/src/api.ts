@@ -35,3 +35,13 @@ export async function setOrderStatus(id: number, status: OrderStatus) {
     }),
   );
 }
+
+export async function createOrder(input: { email: string; items: { productId: number; quantity: number; priceCents: number }[] }) {
+  return json<Order>(
+    await fetch(`${ORDERS_URL}/orders`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(input),
+    }),
+  );
+}
