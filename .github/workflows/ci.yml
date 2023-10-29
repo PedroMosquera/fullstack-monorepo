@@ -17,6 +17,7 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: pnpm
+          cache-dependency-path: pnpm-workspace.yaml
       - run: pnpm install
       - run: pnpm turbo run lint test build
       # TODO: add a postgres service container, the e2e test boots the whole app
