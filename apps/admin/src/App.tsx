@@ -8,7 +8,7 @@ export default function App() {
   return (
     <div className="layout">
       <nav>
-        <Link to="/">Products</Link> | <Link to="/products/new">New product</Link> | <Link to="/orders">Orders</Link>
+        <Link to="/">Products</Link> | <Link to="/products/new">New product</Link> | <Link to="/orders">Orders</Link> (<Link to="/orders/new">new</Link>)
       </nav>
       <Routes>
         <Route path="/" element={<ProductsPage />} />
