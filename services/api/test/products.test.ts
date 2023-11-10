@@ -9,6 +9,7 @@ jest.mock("../src/db", () => ({
       count: jest.fn(),
       findUnique: jest.fn(),
       create: jest.fn(),
+      updateMany: jest.fn(),
     },
   },
 }));
@@ -88,5 +89,19 @@ describe("POST /products", () => {
   it("rejects negative price", async () => {
     const res = await request(app).post("/products").send({ name: "x", slug: "x", priceCents: -5 });
     expect(res.status).toBe(400);
+  });
+});
+
+describe("POST /products/:id/reserve", () => {
+  it("409s when there is not enough stock", async () => {
+    db.product.updateMany.mockResolvedValue({ count: 0 });
+    const res = await request(app).post("/products/1/reserve").send({ quantity: 3 });
+    expect(res.status).toBe(409);
+  });
+
+  it("204s on success", async () => {
+    db.product.updateMany.mockResolvedValue({ count: 1 });
+    const res = await request(app).post("/products/1/reserve").send({ quantity: 1 });
+    expect(res.status).toBe(204);
   });
 });

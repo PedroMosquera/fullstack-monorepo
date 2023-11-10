@@ -62,7 +62,7 @@ productsRouter.post("/:id/reserve", validateBody(reserveInput), async (req, res)
     data: { stock: { decrement: req.body.quantity } },
   });
   if (result.count === 0) {
-    return res.status(409).json({ error: "not enough stock" });
+    return res.status(409).json({ error: "not enough stock", productId: id });
   }
   res.status(204).end();
 });
