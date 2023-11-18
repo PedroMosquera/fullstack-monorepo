@@ -2,6 +2,8 @@ import type { NewProductInput, Order, OrderStatus, Paginated, Product } from "./
 
 const API_URL = import.meta.env.VITE_API_URL;
 const ORDERS_URL = import.meta.env.VITE_ORDERS_URL;
+// FIXME: token ends up in the bundle, fine for local only
+const ADMIN_TOKEN = import.meta.env.VITE_ADMIN_TOKEN;
 
 async function json<T>(res: Response): Promise<T> {
   if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
@@ -16,7 +18,7 @@ export async function createProduct(input: NewProductInput) {
   return json<Product>(
     await fetch(`${API_URL}/products`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${ADMIN_TOKEN}` },
       body: JSON.stringify(input),
     }),
   );
