@@ -3,6 +3,7 @@ import { Prisma } from "@prisma/client";
 import { z } from "zod";
 import { prisma } from "../db";
 import { validateBody } from "../validate";
+import { requireAdmin } from "../auth";
 
 export const productsRouter = Router();
 
@@ -40,7 +41,7 @@ productsRouter.get("/:id", async (req, res) => {
   res.json(product);
 });
 
-productsRouter.post("/", validateBody(productInput), async (req, res) => {
+productsRouter.post("/", requireAdmin, validateBody(productInput), async (req, res) => {
   try {
     const product = await prisma.product.create({ data: req.body });
     res.status(201).json(product);

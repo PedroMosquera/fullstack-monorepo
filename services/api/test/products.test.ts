@@ -2,6 +2,8 @@ import request from "supertest";
 import { app } from "../src/app";
 import { prisma } from "../src/db";
 
+process.env.ADMIN_TOKEN = "test-token";
+
 jest.mock("../src/db", () => ({
   prisma: {
     product: {
