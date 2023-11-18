@@ -76,6 +76,7 @@ describe("POST /products", () => {
     db.product.create.mockResolvedValue(mug);
     const res = await request(app)
       .post("/products")
+      .set("Authorization", "Bearer test-token")
       .send({ name: "Blue mug", slug: "blue-mug", priceCents: 1200, stock: 25 });
     expect(res.status).toBe(201);
   });
@@ -83,14 +84,23 @@ describe("POST /products", () => {
   it("rejects a bad slug", async () => {
     const res = await request(app)
       .post("/products")
+      .set("Authorization", "Bearer test-token")
       .send({ name: "Blue mug", slug: "Blue Mug", priceCents: 1200 });
     expect(res.status).toBe(400);
     expect(db.product.create).not.toHaveBeenCalled();
   });
 
   it("rejects negative price", async () => {
-    const res = await request(app).post("/products").send({ name: "x", slug: "x", priceCents: -5 });
+    const res = await request(app)
+      .post("/products")
+      .set("Authorization", "Bearer test-token")
+      .send({ name: "x", slug: "x", priceCents: -5 });
     expect(res.status).toBe(400);
+  });
+
+  it("401s without a token", async () => {
+    const res = await request(app).post("/products").send({ name: "x", slug: "x", priceCents: 5 });
+    expect(res.status).toBe(401);
   });
 });
 
