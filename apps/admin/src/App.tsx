@@ -3,6 +3,7 @@ import ProductsPage from "./routes/ProductsPage";
 import ProductForm from "./routes/ProductForm";
 import OrdersPage from "./routes/OrdersPage";
 import NewOrderPage from "./routes/NewOrderPage";
+import LoginPage from "./routes/LoginPage";
 
 export default function App() {
   return (
@@ -15,6 +16,7 @@ export default function App() {
             <Route path="/products/new" element={<ProductForm />} />
             <Route path="/orders" element={<OrdersPage />} />
             <Route path="/orders/new" element={<NewOrderPage />} />
+            <Route path="/login" element={<LoginPage />} />
       </Routes>
     </div>
   );
