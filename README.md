@@ -36,7 +36,10 @@ pnpm dev
 - [x] checkout -> orders service
 - [x] decrement stock when an order is placed
 - [ ] order emails
-- [ ] auth for admin (lol)
+- [ ] auth for admin (half done: api checks a static token, admin login is fake)
+- [ ] decide on the queue: fix the reconnect loop or rip out redis
+- [ ] move the rest of the storefront to app/
+- [ ] orders e2e in CI (needs postgres service)
 
 ## Orders queue
 
