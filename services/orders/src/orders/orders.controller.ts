@@ -1,4 +1,5 @@
-import { Body, Controller, Get, Param, Patch, Post, Query } from '@nestjs/common';
+import { Body, Controller, Get, Param, Patch, Post, Query, UseGuards } from '@nestjs/common';
+import { AdminGuard } from '../admin.guard';
 import { BadRequestException } from '@nestjs/common';
 import type { OrderStatus } from '@shop/types';
 import { CreateOrderDto } from './dto/create-order.dto';
@@ -27,6 +28,7 @@ export class OrdersController {
   }
 
   @Patch(':id/status')
+  @UseGuards(AdminGuard)
   setStatus(@Param('id') id: string, @Body() body: { status: OrderStatus }) {
     return this.ordersService.setStatus(Number(id), body.status);
   }
