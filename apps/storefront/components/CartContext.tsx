@@ -46,8 +46,12 @@ export function CartProvider({ children }: { children: ReactNode }) {
     setItems((prev) => prev.filter((i) => i.productId !== productId));
   }
 
+  function clear() {
+    setItems([]);
+  }
+
   return (
-    <CartContext.Provider value={{ items, add, remove, clear: () => setItems([]) }}>
+    <CartContext.Provider value={{ items, add, remove, clear }}>
       {children}
     </CartContext.Provider>
   );

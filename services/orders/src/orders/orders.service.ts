@@ -59,7 +59,7 @@ export class OrdersService {
       });
       if (!res.ok) throw new BadRequestException('could not reserve stock');
     }
-    const totalCents = input.items.reduce((sum, i) => sum + i.priceCents * i.quantity, 0);
+    const totalCents = input.items.reduce((sum, item) => sum + item.priceCents * item.quantity, 0);
     const order = await this.prisma.order.create({
       data: { email: input.email, totalCents, items: { create: input.items } },
       include: { items: true },

@@ -1,2 +1,3 @@
-export const money = (cents: number) =>
-  new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(cents / 100);
+const formatter = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+
+export const money = (cents: number) => formatter.format(cents / 100);

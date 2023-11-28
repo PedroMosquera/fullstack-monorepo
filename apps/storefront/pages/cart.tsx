@@ -4,7 +4,7 @@ import { formatPrice } from "../components/ProductCard";
 
 export default function CartPage() {
   const { items, remove } = useCart();
-  const total = items.reduce((sum, i) => sum + i.priceCents * i.quantity, 0);
+  const total = items.reduce((sum, item) => sum + item.priceCents * item.quantity, 0);
 
   if (items.length === 0) {
     return (
@@ -21,10 +21,10 @@ export default function CartPage() {
     <main>
       <h1>Cart</h1>
       <ul>
-        {items.map((i) => (
-          <li key={i.productId}>
-            {i.name} x {i.quantity} = {formatPrice(i.priceCents * i.quantity)}{" "}
-            <button onClick={() => remove(i.productId)}>remove</button>
+        {items.map((item) => (
+          <li key={item.productId}>
+            {item.name} x {item.quantity} = {formatPrice(item.priceCents * item.quantity)}{" "}
+            <button onClick={() => remove(item.productId)}>remove</button>
           </li>
         ))}
       </ul>
