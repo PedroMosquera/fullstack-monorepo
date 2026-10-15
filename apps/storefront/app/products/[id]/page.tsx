@@ -10,13 +10,15 @@ async function getProduct(id: string): Promise<Product | null> {
   return res.json();
 }
 
-export async function generateMetadata({ params }: { params: { id: string } }) {
-  const product = await getProduct(params.id);
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const product = await getProduct(id);
   return { title: product ? `${product.name} | Tiny Shop` : "Not found" };
 }
 
-export default async function ProductPage({ params }: { params: { id: string } }) {
-  const product = await getProduct(params.id);
+export default async function ProductPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const product = await getProduct(id);
   if (!product) notFound();
 
   return (
