@@ -1,11 +1,13 @@
-import { describe, expect, it, vi } from "vitest";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import CartSummary from "./CartSummary";
 
 const lines = [
   { productId: 1, name: "Blue mug", priceCents: 1200, quantity: 2 },
   { productId: 2, name: "Sticker pack", priceCents: 500, quantity: 1 },
 ];
+
+afterEach(cleanup);
 
 describe("CartSummary", () => {
   it("shows the total", () => {
