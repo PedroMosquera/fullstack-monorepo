@@ -52,7 +52,7 @@
   },
   "devDependencies": {
     "@nestjs/cli": "^10.0.5",
-    "@nestjs/schematics": "^10.0.1",
+    "@nestjs/schematics": "^12.0.17",
     "@nestjs/testing": "^10.0.4",
     "@shop/eslint-config": "workspace:*",
     "@shop/tsconfig": "workspace:*",
